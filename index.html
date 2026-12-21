@@ -62,7 +62,7 @@ h3{font-size:16px;font-weight:600}
 .toast{border-radius:10px;background:#2e4034}
 @media(max-width:760px){.sidebar{background:rgba(38,59,49,.97)}.hero{padding:25px 21px}.nav button{color:#d2ddd2}.nav button.active{background:#49604f;color:#fff}}
 
-</style>
+\n/* A quiet, cinematic watch corner */\n.watch-feature{min-height:340px;border-radius:19px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(25px,5vw,55px);background:linear-gradient(115deg,#20362d 0%,#2d4a3b 58%,#49634f 100%);color:#fbfaf4;box-shadow:0 14px 35px rgba(30,48,38,.12)}.watch-copy{position:relative;z-index:2;max-width:520px}.watch-kicker{font-size:10px;letter-spacing:2px;font-weight:700;color:#c5d4c2}.watch-logo{font:700 28px Georgia,serif;letter-spacing:-1px;margin:17px 0 23px;color:#fff}.watch-logo span{color:#a9d4a5;margin-left:7px}.watch-copy h2{font:500 clamp(24px,3vw,34px) Georgia,serif;color:#fff;margin-bottom:10px}.watch-copy p{font-size:13px;line-height:1.7;color:#d8e1d6;max-width:400px}.watch-launch{display:inline-flex;align-items:center;gap:16px;margin-top:17px;padding:13px 18px;border-radius:8px;background:#dce9d7;color:#294333;text-decoration:none;font-size:12px;font-weight:700;transition:.2s}.watch-launch:hover{background:#fff;transform:translateY(-2px)}.watch-launch span{font-size:17px}.watch-art{width:220px;height:220px;flex:0 0 220px;position:relative;display:grid;place-items:center;border:1px solid rgba(231,242,225,.2);border-radius:50%;background:radial-gradient(circle,rgba(203,225,195,.2),rgba(203,225,195,.025) 65%)}.watch-play{width:82px;height:82px;display:grid;place-items:center;padding-left:5px;border-radius:50%;background:rgba(224,238,217,.16);border:1px solid rgba(238,247,231,.48);color:#eff7e9;font-size:25px}.watch-orbit{position:absolute;inset:18px;border:1px solid rgba(231,242,225,.16);border-radius:50%}.orbit-two{inset:-13px;border-style:dashed;transform:rotate(25deg)}.watch-note{display:flex;align-items:flex-start;gap:14px;margin-top:16px;max-width:760px}.watch-note-icon{font-size:22px;color:var(--accent)}.watch-note strong{font-size:12px}.watch-note p{font-size:11px;line-height:1.65;color:var(--muted);margin:5px 0 0}@media(max-width:760px){.watch-feature{min-height:0;padding:27px 23px}.watch-art{width:105px;height:105px;flex-basis:105px}.watch-play{width:48px;height:48px;font-size:16px}.watch-orbit{inset:9px}.orbit-two{inset:-7px}.watch-logo{font-size:24px;margin:13px 0 18px}}@media(max-width:420px){.watch-art{display:none}}\n</style>
 </head>
 <body>
 <div class="app">
@@ -79,6 +79,7 @@ h3{font-size:16px;font-weight:600}
   <button data-page="calm"><span class="ico">☁</span>Calm corner</button>
   <button data-page="notes"><span class="ico">▤</span>Notes</button>
   <button data-page="reminders"><span class="ico">◉</span>Reminders</button>
+  <button data-page="watch"><span class="ico">▶</span>Watch</button>
  </nav>
  <div class="sidebar-bottom"><strong>🌷 A note to self</strong><p>Take the day as it comes. Make space for what matters.</p></div>
 </aside>
@@ -155,6 +156,20 @@ h3{font-size:16px;font-weight:600}
   <div class="content-head"><div><div class="eyebrow">GENTLE NUDGES</div><h1>Reminders</h1><p class="sub">Choose the moments when you'd like a little nudge.</p></div><button class="btn secondary" onclick="requestNotifications()">Enable notifications</button></div>
   <div class="grid two"><div class="card"><div class="card-head"><h2>Add a reminder</h2><span>🔔</span></div><div class="field"><label>REMINDER</label><input id="reminderText" placeholder="Drink some water, take a break..."></div><div class="form-row"><div class="field"><label>TIME</label><input id="reminderTime" type="time" value="10:00"></div><div class="field"><label>REPEAT</label><select id="reminderRepeat"><option value="daily">Every day</option><option value="once">Today only</option></select></div></div><button class="btn" onclick="addReminder()">＋ Save reminder</button><div class="note" style="margin-top:14px">Browser reminders work while this app is open in a browser and notifications are allowed. They won't reliably ring when the browser is fully closed.</div></div>
   <div class="card"><div class="card-head"><h2>Your reminders</h2><span class="pill" id="reminderCount">0 ACTIVE</span></div><div id="reminderList"></div></div></div>
+ </section>
+ <section class="page" id="page-watch">
+  <div class="content-head"><div><div class="eyebrow">A LITTLE DOWNTIME</div><h1>Watch something lovely.</h1><p class="sub">A cosy corner for your favourite shows, films and live entertainment.</p></div></div>
+  <div class="watch-feature">
+   <div class="watch-copy">
+    <div class="watch-kicker">YOUR WATCH CORNER</div>
+    <div class="watch-logo">Jio<span>Hotstar</span></div>
+    <h2>Make yourself comfortable.</h2>
+    <p>Settle in with the stories you love. Open JioHotstar to browse what’s streaming and continue watching there.</p>
+    <a class="watch-launch" href="https://www.jiohotstar.com/in" target="_blank" rel="noopener noreferrer">Open JioHotstar <span aria-hidden="true">↗</span></a>
+   </div>
+   <div class="watch-art" aria-hidden="true"><span class="watch-play">▶</span><span class="watch-orbit orbit-one"></span><span class="watch-orbit orbit-two"></span></div>
+  </div>
+  <div class="card watch-note"><span class="watch-note-icon">♡</span><div><strong>A quick note</strong><p>JioHotstar opens in a new tab. Its protected video player may not work when embedded directly inside another website, so this gives you the most reliable viewing experience.</p></div></div>
  </section>
  <footer style="margin-top:28px;text-align:center" class="micro">Made for softer days and stronger habits · Your data stays on this device.</footer>
 </main>
