@@ -223,6 +223,21 @@ h3{font-size:14px;font-weight:700}
 }
 @media(max-width:390px){.watch-title-card{flex-basis:126px}.watch-title-rail{gap:11px}.watch-stream-art{height:165px}}
 
+
+/* Daily 11:11 love-note reminder */
+.love-note-card{margin-bottom:0;padding:21px 23px;background:linear-gradient(112deg,#fff 0%,#f3eefb 100%);border:1px solid #e7def4;box-shadow:0 8px 24px rgba(64,48,91,.045)}
+.love-note-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.love-note-kicker{font-size:9px;letter-spacing:1.8px;font-weight:800;color:#8b75b2;margin-bottom:7px}
+.love-note-top h2{font-size:20px;color:#342b47;margin:0 0 4px}
+.love-note-top .sub{font-size:11px}
+.love-note-symbol{width:50px;height:50px;display:grid;place-items:center;border-radius:16px;background:#e8e0f4;color:#8068a8;font-size:27px}
+.love-note-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:17px;padding-top:15px;border-top:1px solid #e8e0f0}
+.love-note-bottom strong{font-size:11px;color:#463b59}
+.love-note-bottom .sub{font-size:10px;margin-top:4px}
+.love-note-foot{font-size:9px;color:#898198;margin-top:13px;line-height:1.55}
+.love-note-bottom button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:650px){.love-note-card{padding:18px}.love-note-bottom{align-items:flex-start;flex-direction:column}.love-note-bottom button{width:100%}.love-note-symbol{width:42px;height:42px}}
+
 </style>
 </head>
 <body>
@@ -315,7 +330,12 @@ h3{font-size:14px;font-weight:700}
  </section>
  <section class="page" id="page-reminders">
   <div class="content-head"><div><div class="eyebrow">GENTLE NUDGES</div><h1>Reminders</h1><p class="sub">Choose the moments when you'd like a little nudge.</p></div><button class="btn secondary" onclick="requestNotifications()">Enable notifications</button></div>
-  <div class="grid two"><div class="card"><div class="card-head"><h2>Add a reminder</h2><span>🔔</span></div><div class="field"><label>REMINDER</label><input id="reminderText" placeholder="Drink some water, take a break..."></div><div class="form-row"><div class="field"><label>TIME</label><input id="reminderTime" type="time" value="10:00"></div><div class="field"><label>REPEAT</label><select id="reminderRepeat"><option value="daily">Every day</option><option value="once">Today only</option></select></div></div><button class="btn" onclick="addReminder()">＋ Save reminder</button><div class="note" style="margin-top:14px">Browser reminders work while this app is open in a browser and notifications are allowed. They won't reliably ring when the browser is fully closed.</div></div>
+  <div class="card love-note-card">
+   <div class="love-note-top"><div><div class="love-note-kicker">A LITTLE ROMANCE, TWICE A DAY</div><h2>11:11 love notes</h2><p class="sub">A sweet, flirty reminder for Sahithi at 11:11 AM and 11:11 PM, every day.</p></div><div class="love-note-symbol">♡</div></div>
+   <div class="love-note-bottom"><div><strong id="loveNoteStatus">Daily love notes are ready to set up.</strong><p class="sub">Uses the time on her device. Allow notifications once to switch them on.</p></div><button class="btn" id="loveNoteToggle" onclick="toggleLoveNotes()">Enable 11:11 notifications</button></div>
+   <div class="love-note-foot">For pop-up alerts, keep Sahithi’s Space open in a browser and allow notifications. Browser alerts may not run when the browser is completely closed.</div>
+  </div>
+  <div class="grid two" style="margin-top:16px"><div class="card"><div class="card-head"><h2>Add a reminder</h2><span>🔔</span></div><div class="field"><label>REMINDER</label><input id="reminderText" placeholder="Drink some water, take a break..."></div><div class="form-row"><div class="field"><label>TIME</label><input id="reminderTime" type="time" value="10:00"></div><div class="field"><label>REPEAT</label><select id="reminderRepeat"><option value="daily">Every day</option><option value="once">Today only</option></select></div></div><button class="btn" onclick="addReminder()">＋ Save reminder</button><div class="note" style="margin-top:14px">Browser reminders work while this app is open in a browser and notifications are allowed. They won't reliably ring when the browser is fully closed.</div></div>
   <div class="card"><div class="card-head"><h2>Your reminders</h2><span class="pill" id="reminderCount">0 ACTIVE</span></div><div id="reminderList"></div></div></div>
  </section>
  <section class="page" id="page-watch">
@@ -482,11 +502,75 @@ async function addReminder(){let text=el('reminderText').value.trim(),time=el('r
 function removeReminder(id){state.reminders=state.reminders.filter(r=>r.id!==id);save();renderReminders()}
 function renderReminders(){el('reminderCount').textContent=state.reminders.filter(r=>r.active).length+' ACTIVE';el('reminderList').innerHTML=state.reminders.length?state.reminders.map(r=>'<div class="task"><input type="checkbox" '+(r.active?'checked':'')+' onchange="toggleReminder('+r.id+')"><span>'+esc(r.text)+'</span><small class="time">'+r.time+' · '+(r.repeat==='daily'?'Daily':'Once')+'</small><button class="btn ghost small" onclick="removeReminder('+r.id+')">×</button></div>').join(''):'<div class="empty">No reminders yet. Add a gentle nudge.</div>'}
 function toggleReminder(id){let r=state.reminders.find(x=>x.id===id);if(r)r.active=!r.active;save();renderReminders()}
-async function requestNotifications(){if(!('Notification'in window)){toast('This browser does not support notifications');return}try{let p=await Notification.requestPermission();toast(p==='granted'?'Notifications are enabled 🌷':p==='denied'?'Notifications are blocked in browser settings':'Allow notifications to receive reminder pop-ups')}catch(e){toast('Could not enable notifications in this browser')}}
-function checkReminders(){let now=new Date(),time=now.toTimeString().slice(0,5),date=today();let changed=false;state.reminders.forEach(r=>{if(r.active&&r.time<=time&&r.lastFired!==date){if('Notification'in window&&Notification.permission==='granted'){try{let n=new Notification('Sahithi’s Space 🌷',{body:r.text,tag:'sahithi-reminder-'+r.id,renotify:false});n.onclick=()=>{window.focus();n.close()}}catch(e){toast('Reminder: '+r.text)}}else{toast('Reminder: '+r.text)}r.lastFired=date;if(r.repeat==='once')r.active=false;changed=true}});if(changed){save();renderReminders()}}
+const loveNotesAM=[
+ '11:11 — My wish? That you could see yourself the way I see you: beautiful, brilliant and impossible not to adore. 💗',
+ 'A little midday reminder: that smile of yours is seriously unfair competition. Keep being lovely, Sahithi. 😉',
+ 'If charm were a superpower, you would have absolutely no control over it. And honestly, I am not complaining. ✨',
+ '11:11 wish: may today be as lovely as you make every ordinary moment feel. 💕',
+ 'Just checking in to say you are very, very easy to have a crush on. Have a beautiful day, pretty girl. 🌷',
+ 'Somewhere between your smile and your laugh, you became my favourite person to think about. 💞',
+ 'Reminder: you are cute, you are special, and you deserve the biggest smile today. That is all. (For now.) 😉'
+];
+const loveNotesPM=[
+ '11:11 PM — The day is ending, but my crush on you is very much awake. Sleep with that little fact. 🌙',
+ 'Before you drift off: if I could send one thing through this notification, it would be a goodnight kiss. 💋',
+ 'You were my favourite thought today. No competition, no close second. Sweet dreams, Sahithi. 💗',
+ 'One last reminder tonight: you are ridiculously lovely, even when you are fast asleep. 🌷',
+ 'If I got one wish tonight, it would be one more moment with you. Goodnight, gorgeous. ✨',
+ 'The stars can keep the spotlight tonight. You already outshine them in my eyes. Sleep well. 💕',
+ 'I hope your pillow is soft, your dreams are sweet, and you know someone is smiling because of you. 😉'
+];
+const loveNoteDateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+function renderLoveNoteControls(){
+ const status=el('loveNoteStatus'),button=el('loveNoteToggle');
+ if(!status||!button)return;
+ const enabled=state.loveNotesEnabled!==false;
+ const supported='Notification'in window;
+ const permission=supported?Notification.permission:'unsupported';
+ if(!supported){status.textContent='This browser does not support pop-up notifications.';button.textContent='Notifications unavailable';button.disabled=true;return}
+ button.disabled=false;
+ if(permission==='granted'&&enabled){status.textContent='On · Daily love notes are set for 11:11 AM and 11:11 PM.';button.textContent='Pause daily love notes'}
+ else if(permission==='denied'){status.textContent='Notifications are blocked. Allow them in the browser or phone site settings.';button.textContent='Try enabling notifications'}
+ else if(!enabled){status.textContent='Paused · No 11:11 love notes will be sent.';button.textContent='Turn love notes back on'}
+ else{status.textContent='Ready · Tap below and choose Allow to receive the two daily notes.';button.textContent='Enable 11:11 notifications'}
+}
+async function toggleLoveNotes(){
+ if(!('Notification'in window)){toast('This browser does not support notifications');renderLoveNoteControls();return}
+ if(state.loveNotesEnabled!==false&&Notification.permission==='granted'){
+  state.loveNotesEnabled=false;save();renderLoveNoteControls();toast('Daily 11:11 love notes paused');return
+ }
+ state.loveNotesEnabled=true;save();
+ let permission=Notification.permission;
+ if(permission==='default'){try{permission=await Notification.requestPermission()}catch(e){permission='denied'}}
+ if(permission==='granted'){toast('Your two daily 11:11 love notes are switched on 💗');checkLoveNotes()}
+ else if(permission==='denied'){toast('Notifications are blocked. Allow them in your browser settings.')}
+ else{toast('Choose Allow to receive the 11:11 notes.')}
+ renderLoveNoteControls();
+}
+function checkLoveNotes(){
+ if(state.loveNotesEnabled===false||!('Notification'in window)||Notification.permission!=='granted')return;
+ const now=new Date(),hour=now.getHours(),minute=now.getMinutes();
+ const slot=hour===11&&minute===11?'am':hour===23&&minute===11?'pm';
+ if(!slot)return;
+ const dateKey=loveNoteDateKey(now),sentKey=dateKey+'-'+slot;
+ const sharedKey='sahithi_space_1111_last_sent';
+ try{if(state.loveNoteLastSent===sentKey||localStorage.getItem(sharedKey)===sentKey)return}catch(e){if(state.loveNoteLastSent===sentKey)return}
+ const pool=slot==='am'?loveNotesAM:loveNotesPM;
+ const lastField=slot==='am'?'loveNoteLastAM':'loveNoteLastPM';
+ const options=pool.filter(message=>message!==state[lastField]);
+ const message=options[Math.floor(Math.random()*options.length)]||pool[0];
+ try{
+  const notification=new Notification('11:11 — a little note for you 💗',{body:message,tag:'sahithi-1111-'+sentKey,renotify:false});
+  notification.onclick=()=>{window.focus();notification.close()};
+  try{localStorage.setItem(sharedKey,sentKey)}catch(e){}
+  state.loveNoteLastSent=sentKey;state[lastField]=message;save();
+ }catch(e){toast('Your 11:11 note could not be shown. Check notification settings.')}
+}
+async function requestNotifications(){if(!('Notification'in window)){toast('This browser does not support notifications');return}try{let p=await Notification.requestPermission();toast(p==='granted'?'Notifications are enabled 🌷':p==='denied'?'Notifications are blocked in browser settings':'Allow notifications to receive reminder pop-ups');renderLoveNoteControls();if(p==='granted')checkLoveNotes()}catch(e){toast('Could not enable notifications in this browser')}}
+function checkReminders(){checkLoveNotes();let now=new Date(),time=now.toTimeString().slice(0,5),date=today();let changed=false;state.reminders.forEach(r=>{if(r.active&&r.time<=time&&r.lastFired!==date){if('Notification'in window&&Notification.permission==='granted'){try{let n=new Notification('Sahithi’s Space 🌷',{body:r.text,tag:'sahithi-reminder-'+r.id,renotify:false});n.onclick=()=>{window.focus();n.close()}}catch(e){toast('Reminder: '+r.text)}}else{toast('Reminder: '+r.text)}r.lastFired=date;if(r.repeat==='once')r.active=false;changed=true}});if(changed){save();renderReminders()}}
 function saveMood(m){state.mood[today()]=m;save();renderHome()}
 el('homeMood').addEventListener('click',e=>{let b=e.target.closest('[data-mood]');if(b)saveMood(b.dataset.mood)});
-function render(){applyTheme();renderHome();renderPlans();renderWater();renderFitness();renderCycle();renderProgress();renderNotes();renderReminders()}
+function render(){applyTheme();renderHome();renderPlans();renderWater();renderFitness();renderCycle();renderProgress();renderNotes();renderReminders();renderLoveNoteControls()}
 let now=new Date();el('todayLabel').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}).toUpperCase();el('dateNum').textContent=now.getDate();el('dateMonth').textContent=now.toLocaleDateString(undefined,{month:'long',year:'numeric'}).toUpperCase();el('greeting').textContent=now.getHours()<12?'A fresh start ☀️':now.getHours()<18?'A little time for you 🌿':'Winding down gently 🌙';el('weightDate').value=today();
 el('notifyBtn').addEventListener('click',requestNotifications);
 newGame();newColorGame();newWordGame();newMathGame();render();checkReminders();setInterval(checkReminders,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminders()});window.addEventListener('focus',checkReminders);setInterval(()=>{let d=today();if(d!==window._date){window._date=d;state.tasks.forEach(t=>t.done=false);render();}},60000);
