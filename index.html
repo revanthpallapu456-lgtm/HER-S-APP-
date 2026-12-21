@@ -129,6 +129,33 @@ h3{font-size:14px;font-weight:700}
  .nav button.active{background:#514268;color:#fff}
 }
 
+
+/* Watch page refinement */
+#page-watch{max-width:1180px;margin:0 auto}
+#page-watch .content-head{margin:0 0 28px;align-items:flex-end}
+#page-watch .content-head .eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:800;color:#806ba9;margin-bottom:10px}
+#page-watch .content-head h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(30px,3.4vw,43px);font-weight:800;letter-spacing:-1.8px;color:#29243a;margin:0 0 8px}
+#page-watch .content-head .sub{font-size:14px;color:#777188;line-height:1.7;margin:0}
+#page-watch .watch-feature{min-height:0;height:auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);align-items:center;gap:36px;padding:clamp(30px,5vw,58px);border:1px solid rgba(255,255,255,.13);border-radius:24px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 85% 15%,rgba(190,170,230,.28),transparent 34%),linear-gradient(125deg,#29233b 0%,#44365d 58%,#66518b 100%);box-shadow:0 20px 50px rgba(48,36,72,.13)}
+#page-watch .watch-feature:after{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(255,255,255,.07);border-radius:50%;right:5%;top:50%;transform:translateY(-50%);box-shadow:0 0 0 32px rgba(255,255,255,.025),0 0 0 66px rgba(255,255,255,.018);pointer-events:none}
+#page-watch .watch-copy{max-width:570px;z-index:2}
+#page-watch .watch-kicker{font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;letter-spacing:2.4px;font-weight:800;color:#cbbce8}
+#page-watch .watch-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;letter-spacing:-1.2px;margin:18px 0 25px;color:#fff}
+#page-watch .watch-logo span{color:#c9b5f0;margin-left:6px}
+#page-watch .watch-copy h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(25px,3vw,37px);font-weight:700;letter-spacing:-1.5px;line-height:1.2;color:#fff;margin:0 0 13px}
+#page-watch .watch-copy p{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;line-height:1.85;color:#e1dbea;max-width:440px;margin:0}
+#page-watch .watch-launch{display:inline-flex;align-items:center;gap:24px;margin-top:27px;padding:15px 20px;border-radius:12px;background:#f4effc;color:#43345e;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;box-shadow:0 7px 18px rgba(17,12,28,.13);transition:transform .2s,background .2s}
+#page-watch .watch-launch:hover{background:#fff;transform:translateY(-2px)}
+#page-watch .watch-launch span{font-size:17px}
+#page-watch .watch-art{width:min(100%,260px);height:260px;justify-self:center;flex:initial;z-index:1;border:1px solid rgba(255,255,255,.22);background:radial-gradient(circle at center,rgba(222,207,250,.22),rgba(222,207,250,.04) 64%);box-shadow:inset 0 0 45px rgba(255,255,255,.04)}
+#page-watch .watch-orbit{border-color:rgba(255,255,255,.18)}
+#page-watch .watch-play{width:86px;height:86px;background:rgba(246,241,255,.17);border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 30px rgba(15,10,25,.12);font-size:23px}
+#page-watch .watch-note{box-sizing:border-box;max-width:100%;display:flex;align-items:flex-start;gap:14px;margin:18px 0 0;padding:20px 23px;border:1px solid #e8e2f0;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(54,42,83,.035)}
+#page-watch .watch-note-icon{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#f0ebf8;color:#7861a8;font-size:19px}
+#page-watch .watch-note strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;color:#332b43;margin:1px 0 5px}
+#page-watch .watch-note p{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;line-height:1.75;color:#777188;margin:0;max-width:850px}
+@media(max-width:760px){#page-watch{width:100%}#page-watch .content-head{margin-bottom:20px}#page-watch .watch-feature{grid-template-columns:1fr;gap:28px;padding:28px 24px;border-radius:19px}#page-watch .watch-logo{font-size:26px;margin:15px 0 20px}#page-watch .watch-art{width:150px;height:150px;justify-self:start}#page-watch .watch-play{width:58px;height:58px;font-size:17px}#page-watch .watch-orbit{inset:12px}#page-watch .watch-orbit.orbit-two{inset:-8px}#page-watch .watch-feature:after{width:220px;height:220px;right:-80px;top:auto;bottom:-70px;transform:none}#page-watch .watch-note{padding:17px}}
+
 </style>
 </head>
 <body>
