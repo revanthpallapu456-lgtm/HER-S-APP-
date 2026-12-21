@@ -555,7 +555,7 @@ async function toggleLoveNotes(){
 function checkLoveNotes(){
  if(state.loveNotesEnabled===false||!('Notification'in window)||Notification.permission!=='granted')return;
  const now=new Date(),hour=now.getHours(),minute=now.getMinutes();
- const slot=hour===11&&minute===11?'am':hour===23&&minute===11?'pm';
+ const slot=hour===11&&minute===11?'am':hour===23&&minute===11?'pm':null;
  if(!slot)return;
  const dateKey=loveNoteDateKey(now),sentKey=dateKey+'-'+slot;
  const sharedKey='sahithi_space_1111_last_sent';
