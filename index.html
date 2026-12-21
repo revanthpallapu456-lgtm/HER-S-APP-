@@ -303,6 +303,77 @@ h1,h2,h3,.brand,.big-number,.hero-date strong,.metric,.game-big{font-family:syst
   #page-watch .watch-stream-art{aspect-ratio:16 / 10;height:auto}
 }
 
+
+/* Delivery and food-ordering page */
+#page-order{max-width:1180px;margin:0 auto}
+#page-order .order-page-heading{margin-bottom:21px}
+#page-order .order-page-heading .eyebrow{color:#806ba9;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:9px}
+#page-order .order-page-heading h1{font-size:clamp(29px,3vw,41px);font-weight:800;letter-spacing:-1.6px;color:#29243a;margin:0 0 8px}
+#page-order .order-page-heading .sub{font-size:13px;color:#777188}
+.order-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(23px,4vw,38px);border-radius:21px;overflow:hidden;background:radial-gradient(circle at 88% 35%,rgba(192,173,230,.24),transparent 28%),linear-gradient(115deg,#2e2841,#514268);color:#fff;box-shadow:0 14px 35px rgba(47,39,68,.12)}
+.order-hero-copy{position:relative;z-index:1;max-width:570px}
+.order-kicker{font-size:9px;letter-spacing:1.9px;font-weight:800;color:#907bb5;margin-bottom:7px}
+.order-hero .order-kicker{color:#d5c8ef}
+.order-hero h2{font-size:clamp(22px,2.6vw,32px);line-height:1.14;letter-spacing:-1px;color:#fff;margin:0 0 9px}
+.order-hero p{font-size:11px;color:#e0d9eb;line-height:1.7;max-width:430px;margin:0}
+.order-hero-art{position:relative;display:flex;align-items:center;gap:7px;padding:18px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.08);font-size:clamp(26px,3vw,39px);transform:rotate(2deg)}
+.order-hero-art span:nth-child(2){transform:translateY(-9px)}
+.order-hero-art span:nth-child(3){transform:translateY(7px)}
+.order-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:28px 0 13px}
+.order-section-heading h2{font-size:20px;font-weight:800;letter-spacing:-.7px;color:#302943;margin:0}
+.order-section-caption{font-size:10px;color:#898397;white-space:nowrap}
+.delivery-card{position:relative;display:flex;align-items:center;justify-content:space-between;gap:15px;min-width:0;min-height:180px;padding:22px 24px;border-radius:18px;text-decoration:none;color:#302943;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease;border:1px solid rgba(76,59,102,.08);box-shadow:0 7px 22px rgba(44,35,63,.055)}
+.delivery-card:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(44,35,63,.11)}
+.blinkit-card{background:linear-gradient(115deg,#eff8d9,#e3f0bd)}
+.delivery-brand-mark{font-size:24px;line-height:1;font-weight:900;letter-spacing:-1.1px;align-self:flex-start;position:relative;z-index:1}
+.blinkit-card .delivery-brand-mark{color:#28502a}
+.blinkit-card .delivery-brand-mark span{color:#63a83d}
+.delivery-copy{position:relative;z-index:1;max-width:560px;margin-right:auto}
+.delivery-copy h3{font-size:16px;font-weight:800;letter-spacing:-.4px;margin:0 0 5px;color:#302943}
+.delivery-copy p{font-size:11px;line-height:1.65;color:#716d7b;margin:0;max-width:440px}
+.delivery-open{display:inline-flex;align-items:center;gap:15px;margin-top:14px;font-size:10px;font-weight:800;color:#4f3f70}
+.delivery-open b{font-size:15px}
+.delivery-illustration{display:flex;align-items:center;gap:0;font-size:clamp(26px,3vw,40px);white-space:nowrap}
+.delivery-illustration span:nth-child(1){transform:rotate(-12deg) translateY(5px)}
+.delivery-illustration span:nth-child(2){transform:translateY(-9px)}
+.delivery-illustration span:nth-child(3){transform:rotate(8deg) translateY(7px)}
+.delivery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.food-card{min-height:205px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;align-items:start}
+.food-card .delivery-brand-mark{grid-column:1/-1;margin-bottom:15px}
+.food-card .delivery-copy{grid-column:1;grid-row:2}
+.food-card .food-illustration{grid-column:2;grid-row:2;align-self:center;font-size:46px;filter:drop-shadow(0 8px 8px rgba(46,35,50,.12))}
+.swiggy-card{background:linear-gradient(125deg,#fff0e6,#ffe1ce)}
+.swiggy-card .delivery-brand-mark{color:#ef6b28}
+.zomato-card{background:linear-gradient(125deg,#fff0f0,#f9dfe3)}
+.zomato-card .delivery-brand-mark{color:#cb3449}
+.order-footnote{display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:15px 17px;border:1px solid #e7e0ef;border-radius:14px;background:rgba(255,255,255,.75);max-width:850px}
+.order-footnote>span{font-size:20px;line-height:1;color:#846eaa}
+.order-footnote strong{font-size:11px;color:#393047}
+.order-footnote p{font-size:10px;line-height:1.65;color:#81798f;margin:4px 0 0}
+@media(max-width:760px){
+ .order-hero{padding:23px;align-items:flex-start}
+ .order-hero-art{font-size:22px;padding:12px;gap:1px}
+ .delivery-card{padding:18px;min-height:164px}
+ .delivery-illustration{font-size:27px;flex-direction:column}
+ .delivery-grid{grid-template-columns:1fr}
+ .food-card{min-height:180px}
+ .order-section-heading h2{font-size:18px}
+ .order-section-caption{font-size:9px}
+ /* Keep the enlarged navigation usable on small phones */
+ .nav{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 62px;min-width:62px}
+}
+@media(max-width:390px){
+ .order-hero{gap:10px}
+ .order-hero-art{font-size:19px}
+ .delivery-card{padding:15px}
+ .delivery-copy h3{font-size:14px}
+ .delivery-copy p{font-size:10px}
+ .delivery-open{font-size:9px}
+ .nav button{flex-basis:58px;min-width:58px}
+}
+
 </style>
 </head>
 <body>
@@ -312,6 +383,7 @@ h1,h2,h3,.brand,.big-number,.hero-date strong,.metric,.game-big{font-family:syst
  <div class="nav-label">YOUR SPACE</div>
  <nav class="nav" id="nav">
   <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
+  <button data-page="order"><span class="ico">🛍</span>Order</button>
   <button data-page="plans"><span class="ico">◷</span>My plans</button>
   <button data-page="water"><span class="ico">♧</span>Hydration</button>
   <button data-page="fitness"><span class="ico">♡</span>Fitness</button>
@@ -501,6 +573,52 @@ h1,h2,h3,.brand,.big-number,.hero-date strong,.metric,.game-big{font-family:syst
   </section>
 
   <div class="watch-app-note"><span class="watch-app-note-icon">♡</span><div><strong>One little note</strong><p>Tap any poster to find that title on JioHotstar. On a phone, the official link may open the JioHotstar app when it is installed and app links are enabled. Otherwise, it opens in your browser.</p></div></div>
+ </section>
+ <section class="page" id="page-order">
+  <div class="content-head order-page-heading">
+   <div>
+    <div class="eyebrow">A LITTLE TREAT, DELIVERED</div>
+    <h1>Need something? Order it.</h1>
+    <p class="sub">Groceries, everyday essentials and food cravings — just a tap away.</p>
+   </div>
+  </div>
+
+  <div class="order-hero">
+   <div class="order-hero-copy">
+    <div class="order-kicker">YOUR LITTLE DELIVERY CORNER</div>
+    <h2>From pantry favourites<br>to something delicious.</h2>
+    <p>Choose what you need and continue in your delivery app. Easy, cosy and right at your fingertips.</p>
+   </div>
+   <div class="order-hero-art" aria-hidden="true"><span>🥑</span><span>🍓</span><span>🥐</span><span>🧋</span></div>
+  </div>
+
+  <div class="order-section-heading">
+   <div><div class="order-kicker">GROCERIES & ESSENTIALS</div><h2>Restock the little things</h2></div>
+   <span class="order-section-caption">Fresh picks, snacks & daily needs</span>
+  </div>
+  <a class="delivery-card blinkit-card" href="https://blinkit.com/" target="_blank" rel="noopener noreferrer">
+   <div class="delivery-brand-mark">blink<span>it</span></div>
+   <div class="delivery-copy"><h3>Need it? Blinkit.</h3><p>Fruits, vegetables, snacks, drinks, personal care and everyday essentials.</p><span class="delivery-open">Open Blinkit <b>↗</b></span></div>
+   <div class="delivery-illustration" aria-hidden="true"><span>🥬</span><span>🍌</span><span>🥛</span></div>
+  </a>
+
+  <div class="order-section-heading">
+   <div><div class="order-kicker">FOOD & MEALS</div><h2>What are you craving?</h2></div>
+   <span class="order-section-caption">Restaurants, meals & treats</span>
+  </div>
+  <div class="delivery-grid">
+   <a class="delivery-card food-card swiggy-card" href="https://www.swiggy.com/" target="_blank" rel="noopener noreferrer">
+    <div class="delivery-brand-mark">swiggy</div>
+    <div class="delivery-copy"><h3>Something delicious?</h3><p>Browse restaurants, order meals and discover something new.</p><span class="delivery-open">Order on Swiggy <b>↗</b></span></div>
+    <div class="food-illustration" aria-hidden="true">🍜</div>
+   </a>
+   <a class="delivery-card food-card zomato-card" href="https://www.zomato.com/" target="_blank" rel="noopener noreferrer">
+    <div class="delivery-brand-mark">zomato</div>
+    <div class="delivery-copy"><h3>In the mood for a treat?</h3><p>Find your favourites, desserts, comfort food and more.</p><span class="delivery-open">Order on Zomato <b>↗</b></span></div>
+    <div class="food-illustration" aria-hidden="true">🍕</div>
+   </a>
+  </div>
+  <div class="order-footnote"><span>♡</span><div><strong>A quick note</strong><p>These buttons open the official delivery services. If the app is installed and your phone supports app links, it may open the app; otherwise, it opens the website. Check the delivery address and availability inside the service before ordering.</p></div></div>
  </section>
  <footer style="margin-top:28px;text-align:center" class="micro">Made for softer days and stronger habits · Your data stays on this device.</footer>
 </main>
