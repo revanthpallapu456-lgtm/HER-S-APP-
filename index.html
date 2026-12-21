@@ -62,7 +62,74 @@ h3{font-size:16px;font-weight:600}
 .toast{border-radius:10px;background:#2e4034}
 @media(max-width:760px){.sidebar{background:rgba(38,59,49,.97)}.hero{padding:25px 21px}.nav button{color:#d2ddd2}.nav button.active{background:#49604f;color:#fff}}
 
-\n/* A quiet, cinematic watch corner */\n.watch-feature{min-height:340px;border-radius:19px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(25px,5vw,55px);background:linear-gradient(115deg,#20362d 0%,#2d4a3b 58%,#49634f 100%);color:#fbfaf4;box-shadow:0 14px 35px rgba(30,48,38,.12)}.watch-copy{position:relative;z-index:2;max-width:520px}.watch-kicker{font-size:10px;letter-spacing:2px;font-weight:700;color:#c5d4c2}.watch-logo{font:700 28px Georgia,serif;letter-spacing:-1px;margin:17px 0 23px;color:#fff}.watch-logo span{color:#a9d4a5;margin-left:7px}.watch-copy h2{font:500 clamp(24px,3vw,34px) Georgia,serif;color:#fff;margin-bottom:10px}.watch-copy p{font-size:13px;line-height:1.7;color:#d8e1d6;max-width:400px}.watch-launch{display:inline-flex;align-items:center;gap:16px;margin-top:17px;padding:13px 18px;border-radius:8px;background:#dce9d7;color:#294333;text-decoration:none;font-size:12px;font-weight:700;transition:.2s}.watch-launch:hover{background:#fff;transform:translateY(-2px)}.watch-launch span{font-size:17px}.watch-art{width:220px;height:220px;flex:0 0 220px;position:relative;display:grid;place-items:center;border:1px solid rgba(231,242,225,.2);border-radius:50%;background:radial-gradient(circle,rgba(203,225,195,.2),rgba(203,225,195,.025) 65%)}.watch-play{width:82px;height:82px;display:grid;place-items:center;padding-left:5px;border-radius:50%;background:rgba(224,238,217,.16);border:1px solid rgba(238,247,231,.48);color:#eff7e9;font-size:25px}.watch-orbit{position:absolute;inset:18px;border:1px solid rgba(231,242,225,.16);border-radius:50%}.orbit-two{inset:-13px;border-style:dashed;transform:rotate(25deg)}.watch-note{display:flex;align-items:flex-start;gap:14px;margin-top:16px;max-width:760px}.watch-note-icon{font-size:22px;color:var(--accent)}.watch-note strong{font-size:12px}.watch-note p{font-size:11px;line-height:1.65;color:var(--muted);margin:5px 0 0}@media(max-width:760px){.watch-feature{min-height:0;padding:27px 23px}.watch-art{width:105px;height:105px;flex-basis:105px}.watch-play{width:48px;height:48px;font-size:16px}.watch-orbit{inset:9px}.orbit-two{inset:-7px}.watch-logo{font-size:24px;margin:13px 0 18px}}@media(max-width:420px){.watch-art{display:none}}\n</style>
+\n/* A quiet, cinematic watch corner */\n.watch-feature{min-height:340px;border-radius:19px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(25px,5vw,55px);background:linear-gradient(115deg,#20362d 0%,#2d4a3b 58%,#49634f 100%);color:#fbfaf4;box-shadow:0 14px 35px rgba(30,48,38,.12)}.watch-copy{position:relative;z-index:2;max-width:520px}.watch-kicker{font-size:10px;letter-spacing:2px;font-weight:700;color:#c5d4c2}.watch-logo{font:700 28px Georgia,serif;letter-spacing:-1px;margin:17px 0 23px;color:#fff}.watch-logo span{color:#a9d4a5;margin-left:7px}.watch-copy h2{font:500 clamp(24px,3vw,34px) Georgia,serif;color:#fff;margin-bottom:10px}.watch-copy p{font-size:13px;line-height:1.7;color:#d8e1d6;max-width:400px}.watch-launch{display:inline-flex;align-items:center;gap:16px;margin-top:17px;padding:13px 18px;border-radius:8px;background:#dce9d7;color:#294333;text-decoration:none;font-size:12px;font-weight:700;transition:.2s}.watch-launch:hover{background:#fff;transform:translateY(-2px)}.watch-launch span{font-size:17px}.watch-art{width:220px;height:220px;flex:0 0 220px;position:relative;display:grid;place-items:center;border:1px solid rgba(231,242,225,.2);border-radius:50%;background:radial-gradient(circle,rgba(203,225,195,.2),rgba(203,225,195,.025) 65%)}.watch-play{width:82px;height:82px;display:grid;place-items:center;padding-left:5px;border-radius:50%;background:rgba(224,238,217,.16);border:1px solid rgba(238,247,231,.48);color:#eff7e9;font-size:25px}.watch-orbit{position:absolute;inset:18px;border:1px solid rgba(231,242,225,.16);border-radius:50%}.orbit-two{inset:-13px;border-style:dashed;transform:rotate(25deg)}.watch-note{display:flex;align-items:flex-start;gap:14px;margin-top:16px;max-width:760px}.watch-note-icon{font-size:22px;color:var(--accent)}.watch-note strong{font-size:12px}.watch-note p{font-size:11px;line-height:1.65;color:var(--muted);margin:5px 0 0}@media(max-width:760px){.watch-feature{min-height:0;padding:27px 23px}.watch-art{width:105px;height:105px;flex-basis:105px}.watch-play{width:48px;height:48px;font-size:16px}.watch-orbit{inset:9px}.orbit-two{inset:-7px}.watch-logo{font-size:24px;margin:13px 0 18px}}@media(max-width:420px){.watch-art{display:none}}\n
+/* New visual direction: modern, airy lavender with crisp sans-serif type */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#f5f3fa;--surface:#ffffff;--surface2:#eeeaf6;--ink:#29243a;--muted:#777188;
+ --line:#e6e1ef;--accent:#7861a8;--accent2:#ad9bd0;--soft:#eee8f8;
+ --green:#7861a8;--gold:#c49a68;--shadow:0 10px 30px rgba(54,42,83,.055);--radius:18px
+}
+body,button,input,textarea,select{font-family:'Plus Jakarta Sans',sans-serif}
+h1,h2,h3,.brand,.big-number,.hero-date strong,.metric,.game-big{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.8px}
+h1{font-size:clamp(29px,3vw,40px);font-weight:700;letter-spacing:-1.5px;line-height:1.16}
+h2{font-size:19px;font-weight:700;letter-spacing:-.65px}
+h3{font-size:14px;font-weight:700}
+.sidebar{background:#302943;color:#f8f6fc;border-right:0}
+.brand{font-weight:800;letter-spacing:-.8px;color:#fff}
+.brand-mark{background:#e9e1f7;color:#6d579b;border-radius:12px}
+.brand small{color:#c8bddb}
+.nav-label{color:#b5abc8}
+.nav button{color:#d2cadd;border-radius:11px;font-weight:600}
+.nav button:hover,.nav button.active{background:#4b3d63;color:#fff}
+.sidebar-bottom{background:#403650;color:#fff;border-radius:14px}
+.sidebar-bottom p{color:#d2cadd}
+.hero{background:linear-gradient(120deg,#e9e2f6 0%,#f5effb 100%);border:1px solid #e8e0f3;border-radius:20px;box-shadow:none;padding:32px}
+.hero h1 span,.hero-date strong{color:#725b9f}
+.card{border-radius:17px;border-color:#e8e3ef;box-shadow:0 5px 18px rgba(54,42,83,.035)}
+.card-head{margin-bottom:16px}
+.btn{background:#7861a8;border-radius:10px;font-size:11px;font-weight:700}
+.btn:hover{background:#695392}
+.btn.secondary{background:#eee8f8;color:#6e579d}
+.btn.ghost{border-color:#e3dced;color:#716982}
+.icon-btn{border-radius:12px}
+.avatar{background:#e9e1f7;color:#6e579d}
+.pill{background:#eee8f8;color:#70599f}
+.progress span{background:linear-gradient(90deg,#ad9bd0,#7861a8)}
+.water-card{background:linear-gradient(135deg,#fff,#f0f1fb)}
+.water-glass{background:#e7eaf8}
+.day-item{background:#f2eff8;border-radius:12px}
+.task{border-bottom-color:#eeeaf3}
+.field input,.field textarea,.field select,.inline-input{background:#fbfaff;border-radius:10px;border-color:#e5dfef}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#ad9bd0;box-shadow:0 0 0 3px rgba(173,155,208,.14)}
+.breath-circle{background:radial-gradient(circle,#d9ccef,#8972b5);box-shadow:0 0 0 14px #eeeaf6}
+.memory-tile{background:#eee8f8;border-radius:12px}
+.memory-tile.revealed,.memory-tile.matched{background:#dfd6ef}
+.game-panel{background:#f1edf8;border-radius:14px}
+.game-options button:hover{border-color:#ad9bd0;background:#eee8f8}
+.toast{background:#302943;border-radius:12px}
+.watch-feature{background:linear-gradient(120deg,#302943 0%,#51416b 58%,#7861a8 100%)}
+.watch-launch{background:#eee8f8;color:#4c3c68;border-radius:10px}
+.period-mode{
+ --bg:#f8f1f8;--surface:#fffaff;--surface2:#f1e7f2;--ink:#392d3d;--muted:#8a7b8d;
+ --line:#eadfeb;--accent:#986e9b;--accent2:#c9a9cc;--soft:#f0e3f1
+}
+.period-mode .sidebar{background:#49374d}
+.period-mode .nav button:hover,.period-mode .nav button.active{background:#624b66}
+.period-mode .brand-mark{background:#f0e3f1;color:#875f8a}
+.period-mode .hero{background:linear-gradient(120deg,#f1e5f1,#fbf4fb)}
+.period-mode .hero h1 span,.period-mode .hero-date strong{color:#8b668e}
+.period-mode .btn{background:#986e9b}
+.period-mode .btn.secondary{background:#f0e3f1;color:#805b83}
+.period-mode .progress span{background:#b68ab9}
+@media(max-width:760px){
+ .sidebar{background:rgba(48,41,67,.98)}
+ .hero{padding:24px 20px}
+ .nav button{color:#ded7e9}
+ .nav button.active{background:#514268;color:#fff}
+}
+
+</style>
 </head>
 <body>
 <div class="app">
