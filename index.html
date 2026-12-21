@@ -156,6 +156,73 @@ h3{font-size:14px;font-weight:700}
 #page-watch .watch-note p{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;line-height:1.75;color:#777188;margin:0;max-width:850px}
 @media(max-width:760px){#page-watch{width:100%}#page-watch .content-head{margin-bottom:20px}#page-watch .watch-feature{grid-template-columns:1fr;gap:28px;padding:28px 24px;border-radius:19px}#page-watch .watch-logo{font-size:26px;margin:15px 0 20px}#page-watch .watch-art{width:150px;height:150px;justify-self:start}#page-watch .watch-play{width:58px;height:58px;font-size:17px}#page-watch .watch-orbit{inset:12px}#page-watch .watch-orbit.orbit-two{inset:-8px}#page-watch .watch-feature:after{width:220px;height:220px;right:-80px;top:auto;bottom:-70px;transform:none}#page-watch .watch-note{padding:17px}}
 
+
+/* Streaming-style Watch page */
+#page-watch{max-width:1220px;margin:0 auto}
+#page-watch .watch-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin:0 0 25px}
+#page-watch .watch-page-heading .eyebrow{color:#806ba9;font-size:10px;letter-spacing:2.1px;font-weight:800;margin-bottom:10px}
+#page-watch .watch-page-heading h1{font-size:clamp(29px,3vw,41px);font-weight:800;letter-spacing:-1.7px;margin:0 0 8px;color:#29243a}
+#page-watch .watch-page-heading .sub{font-size:13px;color:#777188}
+.watch-top-link{display:inline-flex;align-items:center;gap:13px;white-space:nowrap;text-decoration:none;background:#302943;color:#fff;padding:12px 17px;border-radius:11px;font-size:11px;font-weight:700;transition:.2s}
+.watch-top-link:hover{background:#51416c;transform:translateY(-1px)}
+.watch-top-link span{font-size:16px}
+.watch-stream-feature{min-height:335px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.85fr);align-items:center;gap:18px;padding:clamp(24px,4vw,45px);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 92% 12%,rgba(167,139,220,.32),transparent 38%),linear-gradient(115deg,#211b32 0%,#39304e 58%,#594576 100%);box-shadow:0 18px 42px rgba(44,33,67,.14);color:#fff}
+.watch-stream-copy{position:relative;z-index:2;max-width:520px}
+.watch-stream-kicker{display:flex;align-items:center;gap:9px;color:#d6c9f1;font-size:9px;letter-spacing:2px;font-weight:800}
+.watch-live-dot{height:7px;width:7px;border-radius:50%;background:#d7baff;box-shadow:0 0 0 4px rgba(215,186,255,.13)}
+.watch-stream-brand{font-size:20px;font-weight:800;letter-spacing:-.7px;margin:20px 0 24px}
+.watch-stream-brand span{color:#c3a9f2;margin-left:4px}
+.watch-stream-label{font-size:9px;letter-spacing:1.8px;font-weight:800;color:#cdbbea;margin-bottom:9px}
+.watch-stream-copy h2{font-size:clamp(27px,3.2vw,39px);line-height:1.06;letter-spacing:-1.5px;margin:0 0 12px;color:#fff;font-weight:800}
+.watch-stream-copy p{font-size:12px;line-height:1.7;color:#ded7e9;max-width:405px;margin:0}
+.watch-stream-meta{font-size:10px;color:#c3b7d9;margin-top:13px}
+.watch-stream-meta i{font-style:normal;padding:0 5px;color:#8e7aad}
+.watch-stream-cta{display:inline-flex;align-items:center;gap:18px;text-decoration:none;margin-top:20px;padding:12px 16px;border-radius:9px;background:#f2edfb;color:#342949;font-size:11px;font-weight:800;transition:.2s}
+.watch-stream-cta:hover{background:#fff;transform:translateY(-2px)}
+.watch-stream-cta span{font-size:16px}
+.watch-stream-art{height:270px;max-width:390px;width:100%;justify-self:end;position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(140deg,#55436f,#8a71ad);box-shadow:0 18px 40px rgba(11,8,20,.25);transform:rotate(1.2deg)}
+.watch-stream-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:transform .45s}
+.watch-stream-feature:hover .watch-stream-art img{transform:scale(1.035)}
+.watch-stream-art.image-unavailable:after{content:"RAMAYANA";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 27px 'Plus Jakarta Sans',sans-serif;letter-spacing:2px}
+.watch-art-caption{position:absolute;bottom:0;left:0;right:0;padding:12px 14px;background:linear-gradient(transparent,rgba(14,10,22,.78));color:#fff;font-size:8px;letter-spacing:2px;font-weight:800}
+.watch-shelf{margin-top:30px}
+.watch-shelf-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.watch-shelf-kicker{font-size:9px;letter-spacing:1.8px;font-weight:800;color:#8c79ae;margin-bottom:5px}
+.watch-shelf-heading h2{font-size:20px;letter-spacing:-.7px;margin:0;color:#302943}
+.watch-shelf-note{font-size:10px;color:#8d879a;white-space:nowrap}
+.watch-title-rail{display:flex;gap:15px;overflow-x:auto;padding:2px 1px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c9bddc transparent}
+.watch-title-rail::-webkit-scrollbar{height:5px}
+.watch-title-rail::-webkit-scrollbar-thumb{background:#c9bddc;border-radius:10px}
+.watch-title-card{flex:0 0 164px;min-width:0;text-decoration:none;color:inherit;scroll-snap-align:start}
+.watch-poster{position:relative;aspect-ratio:2/2.85;overflow:hidden;border-radius:13px;background:linear-gradient(145deg,#ded6ed,#a99ac6);box-shadow:0 7px 18px rgba(53,43,75,.1)}
+.watch-poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .4s}
+.watch-title-card:hover .watch-poster img{transform:scale(1.045)}
+.watch-poster.no-poster:after{content:attr(data-title);position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;color:#fff;font-weight:800;font-size:17px;line-height:1.2}
+.watch-poster-tag{position:absolute;left:8px;top:8px;background:rgba(42,34,60,.82);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:5px;padding:5px 7px;font-size:7px;letter-spacing:.8px;font-weight:800;backdrop-filter:blur(5px)}
+.watch-title-card h3{font-size:11px;line-height:1.4;letter-spacing:-.1px;margin:9px 1px 3px;color:#302943;min-height:31px}
+.watch-title-card p{font-size:9px;line-height:1.4;color:#827d91;margin:0 1px}
+.watch-wide-poster{aspect-ratio:16/10}
+.watch-wide-poster img{object-fit:cover}
+.watch-wide-poster .watch-poster-tag{font-size:7px}
+.watch-app-note{display:flex;gap:13px;align-items:flex-start;margin-top:23px;padding:16px 18px;border:1px solid #e6e0ef;border-radius:14px;background:rgba(255,255,255,.7);max-width:850px}
+.watch-app-note-icon{font-size:20px;color:#866eae;line-height:1}
+.watch-app-note strong{font-size:11px;color:#393047}
+.watch-app-note p{font-size:10px;line-height:1.65;color:#81798f;margin:4px 0 0}
+@media(max-width:760px){
+ #page-watch .watch-page-heading{align-items:flex-start;flex-direction:column;margin-bottom:19px}
+ .watch-top-link{padding:10px 14px}
+ .watch-stream-feature{grid-template-columns:1fr;gap:20px;padding:23px;min-height:0}
+ .watch-stream-brand{margin:15px 0 18px}
+ .watch-stream-art{height:190px;max-width:none;width:100%;justify-self:stretch;transform:none;order:-1}
+ .watch-stream-copy{max-width:none}
+ .watch-stream-copy h2{font-size:30px}
+ .watch-shelf{margin-top:24px}
+ .watch-shelf-heading h2{font-size:18px}
+ .watch-title-card{flex-basis:137px}
+ .watch-shelf-note{font-size:9px}
+}
+@media(max-width:390px){.watch-title-card{flex-basis:126px}.watch-title-rail{gap:11px}.watch-stream-art{height:165px}}
+
 </style>
 </head>
 <body>
@@ -252,18 +319,103 @@ h3{font-size:14px;font-weight:700}
   <div class="card"><div class="card-head"><h2>Your reminders</h2><span class="pill" id="reminderCount">0 ACTIVE</span></div><div id="reminderList"></div></div></div>
  </section>
  <section class="page" id="page-watch">
-  <div class="content-head"><div><div class="eyebrow">A LITTLE DOWNTIME</div><h1>Watch something lovely.</h1><p class="sub">A cosy corner for your favourite shows, films and live entertainment.</p></div></div>
-  <div class="watch-feature">
-   <div class="watch-copy">
-    <div class="watch-kicker">YOUR WATCH CORNER</div>
-    <div class="watch-logo">Jio<span>Hotstar</span></div>
-    <h2>Make yourself comfortable.</h2>
-    <p>Settle in with the stories you love. Open JioHotstar to browse what’s streaming and continue watching there.</p>
-    <a class="watch-launch" href="https://www.hotstar.com/in" target="_blank" rel="noopener noreferrer">Open JioHotstar <span aria-hidden="true">↗</span></a>
+  <div class="content-head watch-page-heading">
+   <div>
+    <div class="eyebrow">A LITTLE DOWNTIME</div>
+    <h1>Your next favourite starts here.</h1>
+    <p class="sub">Fresh movies, new series and the TV shows everyone is talking about.</p>
    </div>
-   <div class="watch-art" aria-hidden="true"><span class="watch-play">▶</span><span class="watch-orbit orbit-one"></span><span class="watch-orbit orbit-two"></span></div>
+   <a class="watch-top-link" href="https://www.hotstar.com/in" target="_blank" rel="noopener noreferrer">Browse JioHotstar <span>↗</span></a>
   </div>
-  <div class="card watch-note"><span class="watch-note-icon">♡</span><div><strong>A quick note</strong><p>On phones, this official link may open the JioHotstar app if it is installed and your device has app links enabled. Otherwise, it opens JioHotstar on the web. Video playback stays in JioHotstar.</p></div></div>
+
+  <div class="watch-stream-feature">
+   <div class="watch-stream-copy">
+    <div class="watch-stream-kicker"><span class="watch-live-dot"></span> FEATURED ON JIOHOTSTAR</div>
+    <div class="watch-stream-brand">Jio<span>Hotstar</span></div>
+    <div class="watch-stream-label">NEW MOVIE · 17 DECEMBER</div>
+    <h2>Ramayana:<br>Rise of a Legend</h2>
+    <p>An epic journey of love, duty and destiny. Discover the extended edition on JioHotstar.</p>
+    <div class="watch-stream-meta">Action <i>·</i> Adventure <i>·</i> Hindi</div>
+    <a class="watch-stream-cta" href="https://www.hotstar.com/in/search?q=Ramayana%3A%20Rise%20of%20a%20Legend" target="_blank" rel="noopener noreferrer">Explore this title <span>↗</span></a>
+   </div>
+   <div class="watch-stream-art">
+    <img src="https://ottweek.com/img/tmdb/w1280/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg" alt="Ramayana: Rise of a Legend poster" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')">
+    <div class="watch-art-caption">NOW STREAMING</div>
+   </div>
+  </div>
+
+  <section class="watch-shelf">
+   <div class="watch-shelf-heading">
+    <div><div class="watch-shelf-kicker">JUST ARRIVED</div><h2>Latest movies</h2></div>
+    <span class="watch-shelf-note">Fresh releases · 14–19 Dec</span>
+   </div>
+   <div class="watch-title-rail">
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Ramayana%3A%20Rise%20of%20a%20Legend" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster" data-title="Ramayana"><img src="https://ottweek.com/img/tmdb/w1280/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg" alt="Ramayana poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
+     <h3>Ramayana: Rise of a Legend</h3><p>Action · Adventure · 17 Dec</p>
+    </a>
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Melcow%20Pondicherry" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster" data-title="Melcow Pondicherry"><img src="https://ottweek.com/img/tmdb/w1280/2D8fiwhM6n2QfDAzqAwD8vyPAvk.jpg" alt="Melcow Pondicherry poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
+     <h3>Melcow Pondicherry</h3><p>Comedy · Thriller · 18 Dec</p>
+    </a>
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Girls%20Like%20Girls" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster" data-title="Girls Like Girls"><img src="https://ottweek.com/img/tmdb/w1280/gbP30EOIwUW0HZY9BwQMTRrk8uX.jpg" alt="Girls Like Girls poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
+     <h3>Girls Like Girls</h3><p>Romance · Drama · 19 Dec</p>
+    </a>
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Ice%20Cream%20Man" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster" data-title="Ice Cream Man"><img src="https://ottweek.com/img/tmdb/w500/w2dr5aFRtRB1ojcHbCEPlfTXkbf.jpg" alt="Ice Cream Man poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
+     <h3>Ice Cream Man</h3><p>Horror · Comedy · 14 Dec</p>
+    </a>
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Torment" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster" data-title="Torment"><img src="https://ottweek.com/img/tmdb/w500/9wNdTWthGpTZZaOBKlO07pK77pU.jpg" alt="Torment poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
+     <h3>Torment</h3><p>Horror · 14 Dec</p>
+    </a>
+   </div>
+  </section>
+
+  <section class="watch-shelf">
+   <div class="watch-shelf-heading">
+    <div><div class="watch-shelf-kicker">SERIES TO GET INTO</div><h2>New series & serials</h2></div>
+    <span class="watch-shelf-note">Fresh stories · December</span>
+   </div>
+   <div class="watch-title-rail">
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Frisco%20King" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster" data-title="Frisco King"><img src="https://ottweek.com/img/tmdb/w1280/9wNdTWthGpTZZaOBKlO07pK77pU.jpg" alt="Frisco King poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW SERIES</span></div>
+     <h3>Frisco King</h3><p>Crime · Drama · 18 Dec</p>
+    </a>
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Ted%3A%20The%20Animated%20Series" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster" data-title="Ted: The Animated Series"><img src="https://cdn.cpop.it/storage/media/2026/09/36665/A5DWF3jFyc5OfysVBo3r0Dboe1H.jpg" alt="Ted: The Animated Series poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW SERIES</span></div>
+     <h3>Ted: The Animated Series</h3><p>Animation · Comedy · 18 Dec</p>
+    </a>
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Kireedam" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster" data-title="Kireedam"><img src="https://ottweek.com/img/tmdb/w1280/mAdSdRvcIHMnB48PYMqM1MV26Rk.jpg" alt="Kireedam poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW SERIAL</span></div>
+     <h3>Kireedam</h3><p>Malayalam · New serial · 14 Dec</p>
+    </a>
+   </div>
+  </section>
+
+  <section class="watch-shelf">
+   <div class="watch-shelf-heading">
+    <div><div class="watch-shelf-kicker">FRESH EPISODES</div><h2>TV favourites & reality</h2></div>
+    <span class="watch-shelf-note">Catch the latest episodes</span>
+   </div>
+   <div class="watch-title-rail">
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Anupamaa" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster watch-wide-poster" data-title="Anupamaa"><img src="https://img.youtube.com/vi/wvlP8rfo_f8/hqdefault.jpg" alt="Anupamaa latest promo" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">FRESH EPISODE</span></div>
+     <h3>Anupamaa</h3><p>Hindi serial · 16 Dec</p>
+    </a>
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Bigg%20Boss%20Telugu%2010" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster watch-wide-poster" data-title="Bigg Boss Telugu 10"><img src="https://images.news18.com/telugu/uploads/2026/06/Bigg-boss-Telugu-2026-06-8fea7ba1cc6b56d9448a548a3e959ac4-1200x675.jpg" alt="Bigg Boss Telugu 10 promotional banner" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW EPISODE</span></div>
+     <h3>Bigg Boss Telugu 10</h3><p>Reality · Telugu · 14 Dec</p>
+    </a>
+    <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=The%2050" target="_blank" rel="noopener noreferrer">
+     <div class="watch-poster watch-wide-poster" data-title="The 50"><img src="https://images.ottplay.com/images/media/gallery/01920x1080jiohotstarcarousel-1770036456.jpg" alt="The 50 JioHotstar banner" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">REALITY SHOW</span></div>
+     <h3>The 50</h3><p>Reality · New episodes</p>
+    </a>
+   </div>
+  </section>
+
+  <div class="watch-app-note"><span class="watch-app-note-icon">♡</span><div><strong>One little note</strong><p>Tap any poster to find that title on JioHotstar. On a phone, the official link may open the JioHotstar app when it is installed and app links are enabled. Otherwise, it opens in your browser.</p></div></div>
  </section>
  <footer style="margin-top:28px;text-align:center" class="micro">Made for softer days and stronger habits · Your data stays on this device.</footer>
 </main>
