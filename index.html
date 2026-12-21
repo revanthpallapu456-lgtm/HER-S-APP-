@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f3f1"><meta name="description" content="A gentle personal space for wellness, movement, cycle care and everyday goals.">
-<title>Her Space — wellness, gently</title>
+<title>Sahithi’s Space — wellness, gently</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--bg:#f8f5f2;--surface:#fff;--surface2:#f5eeea;--ink:#292623;--muted:#89817c;--line:#eee6e0;--accent:#b97872;--accent2:#d8a6a0;--soft:#f3e4e1;--green:#718c7d;--gold:#c79c62;--shadow:0 15px 45px rgba(67,46,40,.07);--radius:22px}
@@ -18,7 +18,7 @@ body.period-mode{--bg:#f8f0f7;--surface:#fffaff;--surface2:#f6eaf4;--ink:#352a36
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><span class="brand-mark">✿</span><span>her space<small>wellness, gently</small></span></div>
+ <div class="brand"><span class="brand-mark">✿</span><span>Sahithi’s Space<small>wellness, gently</small></span></div>
  <div class="nav-label">YOUR SPACE</div>
  <nav class="nav" id="nav">
   <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
@@ -34,7 +34,7 @@ body.period-mode{--bg:#f8f0f7;--surface:#fffaff;--surface2:#f6eaf4;--ink:#352a36
  <div class="sidebar-bottom"><strong>🌷 A gentle reminder</strong><p>You don't have to do everything today. One small act of care is enough.</p></div>
 </aside>
 <main class="main">
- <div class="topbar"><div><div class="eyebrow" id="todayLabel">YOUR WELLNESS SPACE</div></div><div class="top-actions"><span class="eyebrow" id="greeting">A new day, a fresh start</span><button class="icon-btn" id="notifyBtn" title="Enable browser notifications">♧</button><div class="avatar">H</div></div></div>
+ <div class="topbar"><div><div class="eyebrow" id="todayLabel">SAHITHI’S WELLNESS SPACE</div></div><div class="top-actions"><span class="eyebrow" id="greeting">A new day, a fresh start</span><button class="icon-btn" id="notifyBtn" title="Enable browser notifications">♧</button><div class="avatar">H</div></div></div>
  <section class="page active" id="page-home">
   <div class="hero"><div class="hero-copy"><div class="eyebrow">A LITTLE SPACE FOR YOU</div><h1>Show up for yourself,<br><span>one day at a time.</span></h1><p class="sub" id="homeMessage">Small steps. Soft days. Stronger habits. Your journey, your pace.</p></div><div class="hero-date"><strong id="dateNum">21</strong><span id="dateMonth">DECEMBER 2026</span></div></div>
   <div id="periodHomeBanner"></div>
@@ -158,7 +158,7 @@ function removeReminder(id){state.reminders=state.reminders.filter(r=>r.id!==id)
 function renderReminders(){el('reminderCount').textContent=state.reminders.filter(r=>r.active).length+' ACTIVE';el('reminderList').innerHTML=state.reminders.length?state.reminders.map(r=>'<div class="task"><input type="checkbox" '+(r.active?'checked':'')+' onchange="toggleReminder('+r.id+')"><span>'+esc(r.text)+'</span><small class="time">'+r.time+' · '+(r.repeat==='daily'?'Daily':'Once')+'</small><button class="btn ghost small" onclick="removeReminder('+r.id+')">×</button></div>').join(''):'<div class="empty">No reminders yet. Add a gentle nudge.</div>'}
 function toggleReminder(id){let r=state.reminders.find(x=>x.id===id);if(r)r.active=!r.active;save();renderReminders()}
 async function requestNotifications(){if(!('Notification'in window)){toast('Notifications are not supported in this browser');return}let p=await Notification.requestPermission();toast(p==='granted'?'Notifications are enabled':'Notifications were not enabled')}
-function checkReminders(){let now=new Date(),time=now.toTimeString().slice(0,5),date=today();state.reminders.forEach(r=>{if(r.active&&r.time===time&&r.lastFired!==date){if('Notification'in window&&Notification.permission==='granted')new Notification('A little nudge from Her Space',{body:r.text,icon:'/favicon.ico'});else toast('Reminder: '+r.text);r.lastFired=date;if(r.repeat==='once')r.active=false;save();renderReminders()}})}
+function checkReminders(){let now=new Date(),time=now.toTimeString().slice(0,5),date=today();state.reminders.forEach(r=>{if(r.active&&r.time===time&&r.lastFired!==date){if('Notification'in window&&Notification.permission==='granted')new Notification('A little nudge from Sahithi’s Space',{body:r.text,icon:'/favicon.ico'});else toast('Reminder: '+r.text);r.lastFired=date;if(r.repeat==='once')r.active=false;save();renderReminders()}})}
 function saveMood(m){state.mood[today()]=m;save();renderHome()}
 el('homeMood').addEventListener('click',e=>{let b=e.target.closest('[data-mood]');if(b)saveMood(b.dataset.mood)});
 function render(){applyTheme();renderHome();renderPlans();renderWater();renderFitness();renderCycle();renderProgress();renderNotes();renderReminders()}
