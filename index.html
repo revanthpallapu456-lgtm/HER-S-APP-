@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f8f3f1"><meta name="description" content="A gentle personal space for wellness, movement, cycle care and everyday goals.">
 <title>Sahithi’s Space — wellness, gently</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root{--bg:#f8f5f2;--surface:#fff;--surface2:#f5eeea;--ink:#292623;--muted:#89817c;--line:#eee6e0;--accent:#b97872;--accent2:#d8a6a0;--soft:#f3e4e1;--green:#718c7d;--gold:#c79c62;--shadow:0 15px 45px rgba(67,46,40,.07);--radius:22px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;transition:background .4s,color .4s}h1,h2,h3,.brand,.big-number{font-family:Manrope,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
 body.period-mode{--bg:#f8f0f7;--surface:#fffaff;--surface2:#f6eaf4;--ink:#352a36;--muted:#928296;--line:#eee1ed;--accent:#a477a4;--accent2:#d4add0;--soft:#f0e0ef;--green:#7d9788;--gold:#c59aaf}
@@ -64,7 +64,7 @@ h3{font-size:16px;font-weight:600}
 
 \n/* A quiet, cinematic watch corner */\n.watch-feature{min-height:340px;border-radius:19px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(25px,5vw,55px);background:linear-gradient(115deg,#20362d 0%,#2d4a3b 58%,#49634f 100%);color:#fbfaf4;box-shadow:0 14px 35px rgba(30,48,38,.12)}.watch-copy{position:relative;z-index:2;max-width:520px}.watch-kicker{font-size:10px;letter-spacing:2px;font-weight:700;color:#c5d4c2}.watch-logo{font:700 28px Georgia,serif;letter-spacing:-1px;margin:17px 0 23px;color:#fff}.watch-logo span{color:#a9d4a5;margin-left:7px}.watch-copy h2{font:500 clamp(24px,3vw,34px) Georgia,serif;color:#fff;margin-bottom:10px}.watch-copy p{font-size:13px;line-height:1.7;color:#d8e1d6;max-width:400px}.watch-launch{display:inline-flex;align-items:center;gap:16px;margin-top:17px;padding:13px 18px;border-radius:8px;background:#dce9d7;color:#294333;text-decoration:none;font-size:12px;font-weight:700;transition:.2s}.watch-launch:hover{background:#fff;transform:translateY(-2px)}.watch-launch span{font-size:17px}.watch-art{width:220px;height:220px;flex:0 0 220px;position:relative;display:grid;place-items:center;border:1px solid rgba(231,242,225,.2);border-radius:50%;background:radial-gradient(circle,rgba(203,225,195,.2),rgba(203,225,195,.025) 65%)}.watch-play{width:82px;height:82px;display:grid;place-items:center;padding-left:5px;border-radius:50%;background:rgba(224,238,217,.16);border:1px solid rgba(238,247,231,.48);color:#eff7e9;font-size:25px}.watch-orbit{position:absolute;inset:18px;border:1px solid rgba(231,242,225,.16);border-radius:50%}.orbit-two{inset:-13px;border-style:dashed;transform:rotate(25deg)}.watch-note{display:flex;align-items:flex-start;gap:14px;margin-top:16px;max-width:760px}.watch-note-icon{font-size:22px;color:var(--accent)}.watch-note strong{font-size:12px}.watch-note p{font-size:11px;line-height:1.65;color:var(--muted);margin:5px 0 0}@media(max-width:760px){.watch-feature{min-height:0;padding:27px 23px}.watch-art{width:105px;height:105px;flex-basis:105px}.watch-play{width:48px;height:48px;font-size:16px}.watch-orbit{inset:9px}.orbit-two{inset:-7px}.watch-logo{font-size:24px;margin:13px 0 18px}}@media(max-width:420px){.watch-art{display:none}}\n
 /* New visual direction: modern, airy lavender with crisp sans-serif type */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 :root{
  --bg:#f5f3fa;--surface:#ffffff;--surface2:#eeeaf6;--ink:#29243a;--muted:#777188;
  --line:#e6e1ef;--accent:#7861a8;--accent2:#ad9bd0;--soft:#eee8f8;
@@ -238,6 +238,10 @@ h3{font-size:14px;font-weight:700}
 .love-note-bottom button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:650px){.love-note-card{padding:18px}.love-note-bottom{align-items:flex-start;flex-direction:column}.love-note-bottom button{width:100%}.love-note-symbol{width:42px;height:42px}}
 
+
+/* Fast local font rendering: avoids blocking first paint on remote font requests */
+body,button,input,textarea,select{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+h1,h2,h3,.brand,.big-number,.hero-date strong,.metric,.game-big{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
 </style>
 </head>
 <body>
@@ -359,7 +363,7 @@ h3{font-size:14px;font-weight:700}
     <a class="watch-stream-cta" href="https://www.hotstar.com/in/search?q=Ramayana%3A%20Rise%20of%20a%20Legend" target="_blank" rel="noopener noreferrer">Explore this title <span>↗</span></a>
    </div>
    <div class="watch-stream-art">
-    <img src="https://ottweek.com/img/tmdb/w1280/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg" alt="Ramayana: Rise of a Legend poster" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')">
+    <img data-src="https://ottweek.com/img/tmdb/w1280/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg" alt="Ramayana: Rise of a Legend poster" loading="eager" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')">
     <div class="watch-art-caption">NOW STREAMING</div>
    </div>
   </div>
@@ -371,23 +375,23 @@ h3{font-size:14px;font-weight:700}
    </div>
    <div class="watch-title-rail">
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Ramayana%3A%20Rise%20of%20a%20Legend" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster" data-title="Ramayana"><img src="https://ottweek.com/img/tmdb/w1280/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg" alt="Ramayana poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
+     <div class="watch-poster" data-title="Ramayana"><img data-src="https://ottweek.com/img/tmdb/w1280/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg" alt="Ramayana poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
      <h3>Ramayana: Rise of a Legend</h3><p>Action · Adventure · 17 Dec</p>
     </a>
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Melcow%20Pondicherry" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster" data-title="Melcow Pondicherry"><img src="https://ottweek.com/img/tmdb/w1280/2D8fiwhM6n2QfDAzqAwD8vyPAvk.jpg" alt="Melcow Pondicherry poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
+     <div class="watch-poster" data-title="Melcow Pondicherry"><img data-src="https://ottweek.com/img/tmdb/w1280/2D8fiwhM6n2QfDAzqAwD8vyPAvk.jpg" alt="Melcow Pondicherry poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
      <h3>Melcow Pondicherry</h3><p>Comedy · Thriller · 18 Dec</p>
     </a>
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Girls%20Like%20Girls" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster" data-title="Girls Like Girls"><img src="https://ottweek.com/img/tmdb/w1280/gbP30EOIwUW0HZY9BwQMTRrk8uX.jpg" alt="Girls Like Girls poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
+     <div class="watch-poster" data-title="Girls Like Girls"><img data-src="https://ottweek.com/img/tmdb/w1280/gbP30EOIwUW0HZY9BwQMTRrk8uX.jpg" alt="Girls Like Girls poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
      <h3>Girls Like Girls</h3><p>Romance · Drama · 19 Dec</p>
     </a>
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Ice%20Cream%20Man" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster" data-title="Ice Cream Man"><img src="https://ottweek.com/img/tmdb/w500/w2dr5aFRtRB1ojcHbCEPlfTXkbf.jpg" alt="Ice Cream Man poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
+     <div class="watch-poster" data-title="Ice Cream Man"><img data-src="https://ottweek.com/img/tmdb/w500/w2dr5aFRtRB1ojcHbCEPlfTXkbf.jpg" alt="Ice Cream Man poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
      <h3>Ice Cream Man</h3><p>Horror · Comedy · 14 Dec</p>
     </a>
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Torment" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster" data-title="Torment"><img src="https://ottweek.com/img/tmdb/w1280/laNzzOFL1LymaRwDX4GwZqnK9gI.jpg" alt="Torment poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
+     <div class="watch-poster" data-title="Torment"><img data-src="https://ottweek.com/img/tmdb/w1280/laNzzOFL1LymaRwDX4GwZqnK9gI.jpg" alt="Torment poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW</span></div>
      <h3>Torment</h3><p>Horror · 14 Dec</p>
     </a>
    </div>
@@ -400,15 +404,15 @@ h3{font-size:14px;font-weight:700}
    </div>
    <div class="watch-title-rail">
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Frisco%20King" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster" data-title="Frisco King"><img src="https://ottweek.com/img/tmdb/w1280/9wNdTWthGpTZZaOBKlO07pK77pU.jpg" alt="Frisco King poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW SERIES</span></div>
+     <div class="watch-poster" data-title="Frisco King"><img data-src="https://ottweek.com/img/tmdb/w1280/9wNdTWthGpTZZaOBKlO07pK77pU.jpg" alt="Frisco King poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW SERIES</span></div>
      <h3>Frisco King</h3><p>Crime · Drama · 18 Dec</p>
     </a>
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Ted%3A%20The%20Animated%20Series" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster" data-title="Ted: The Animated Series"><img src="https://cdn.cpop.it/storage/media/2026/09/36665/A5DWF3jFyc5OfysVBo3r0Dboe1H.jpg" alt="Ted: The Animated Series poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW SERIES</span></div>
+     <div class="watch-poster" data-title="Ted: The Animated Series"><img data-src="https://cdn.cpop.it/storage/media/2026/09/36665/A5DWF3jFyc5OfysVBo3r0Dboe1H.jpg" alt="Ted: The Animated Series poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW SERIES</span></div>
      <h3>Ted: The Animated Series</h3><p>Animation · Comedy · 18 Dec</p>
     </a>
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Kireedam" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster" data-title="Kireedam"><img src="https://ottweek.com/img/tmdb/w1280/mAdSdRvcIHMnB48PYMqM1MV26Rk.jpg" alt="Kireedam poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW SERIAL</span></div>
+     <div class="watch-poster" data-title="Kireedam"><img data-src="https://ottweek.com/img/tmdb/w1280/mAdSdRvcIHMnB48PYMqM1MV26Rk.jpg" alt="Kireedam poster" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW SERIAL</span></div>
      <h3>Kireedam</h3><p>Malayalam · New serial · 14 Dec</p>
     </a>
    </div>
@@ -421,15 +425,15 @@ h3{font-size:14px;font-weight:700}
    </div>
    <div class="watch-title-rail">
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Anupamaa" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster watch-wide-poster" data-title="Anupamaa"><img src="https://img.youtube.com/vi/wvlP8rfo_f8/hqdefault.jpg" alt="Anupamaa latest promo" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">FRESH EPISODE</span></div>
+     <div class="watch-poster watch-wide-poster" data-title="Anupamaa"><img data-src="https://img.youtube.com/vi/wvlP8rfo_f8/hqdefault.jpg" alt="Anupamaa latest promo" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">FRESH EPISODE</span></div>
      <h3>Anupamaa</h3><p>Hindi serial · 16 Dec</p>
     </a>
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=Bigg%20Boss%20Telugu%2010" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster watch-wide-poster" data-title="Bigg Boss Telugu 10"><img src="https://images.news18.com/telugu/uploads/2026/06/Bigg-boss-Telugu-2026-06-8fea7ba1cc6b56d9448a548a3e959ac4-1200x675.jpg" alt="Bigg Boss Telugu 10 promotional banner" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW EPISODE</span></div>
+     <div class="watch-poster watch-wide-poster" data-title="Bigg Boss Telugu 10"><img data-src="https://images.news18.com/telugu/uploads/2026/06/Bigg-boss-Telugu-2026-06-8fea7ba1cc6b56d9448a548a3e959ac4-1200x675.jpg" alt="Bigg Boss Telugu 10 promotional banner" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">NEW EPISODE</span></div>
      <h3>Bigg Boss Telugu 10</h3><p>Reality · Telugu · 14 Dec</p>
     </a>
     <a class="watch-title-card" href="https://www.hotstar.com/in/search?q=The%2050" target="_blank" rel="noopener noreferrer">
-     <div class="watch-poster watch-wide-poster" data-title="The 50"><img src="https://images.ottplay.com/images/media/gallery/01920x1080jiohotstarcarousel-1770036456.jpg" alt="The 50 JioHotstar banner" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">REALITY SHOW</span></div>
+     <div class="watch-poster watch-wide-poster" data-title="The 50"><img data-src="https://images.ottplay.com/images/media/gallery/01920x1080jiohotstarcarousel-1770036456.jpg" alt="The 50 JioHotstar banner" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-poster')"><span class="watch-poster-tag">REALITY SHOW</span></div>
      <h3>The 50</h3><p>Reality · New episodes</p>
     </a>
    </div>
@@ -451,7 +455,8 @@ const el=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=(d,opts={day:'numeric',month:'short'})=>new Date(d+'T12:00:00').toLocaleDateString(undefined,opts);
 function toast(msg){let t=el('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2300)}
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));render();window.scrollTo({top:0,behavior:'smooth'})}
+function loadWatchPosters(){document.querySelectorAll('#page-watch img[data-src]').forEach((img,i)=>{img.src=img.dataset.src;img.removeAttribute('data-src');if(i===0)img.loading='eager';else img.loading='lazy'})}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='watch')loadWatchPosters();render();window.scrollTo({top:0,behavior:'smooth'})}
 el('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
 function isPeriod(){if(state.periodMode)return true;if(!state.lastPeriod)return false;let diff=Math.floor((new Date(today()+'T12:00:00')-new Date(state.lastPeriod+'T12:00:00'))/86400000);if(diff<0)return false;let day=diff%Number(state.cycleLength||28);return day<Number(state.periodLength||5)}
 function applyTheme(){document.body.classList.toggle('period-mode',isPeriod());el('periodHomeBanner').innerHTML=isPeriod()?'<div class="period-banner"><strong>🌷 Soft days mode is on</strong><p>Be extra kind to yourself today. Take breaks, choose comfort and let your routine flex with you.</p></div>':'';el('periodToggle').textContent=state.periodMode?'🌸 Period mode is on':'🌷 I\'m on my period';el('cycleModeBanner').innerHTML=isPeriod()?'<div class="period-banner"><strong>🌸 Your soft-days space</strong><p>Your theme has shifted to gentle lavender. Your plans can be lighter today — rest is productive too.</p></div>':'';el('homeMessage').textContent=isPeriod()?'Your pace can be softer today. Rest, comfort and kindness count.':'Small steps. Soft days. Stronger habits. Your journey, your pace.'}
